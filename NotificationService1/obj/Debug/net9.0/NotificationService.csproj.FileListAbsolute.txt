@@ -1,0 +1,5 @@
+C:\Users\Василий\Desktop\My projects\МИСИС\Архитектурирование\Лабораторные\1 лабораторная\NotificationService\obj\Debug\net9.0\NotificationService.csproj.AssemblyReference.cache
+C:\Users\Василий\Desktop\My projects\МИСИС\Архитектурирование\Лабораторные\1 лабораторная\NotificationService\obj\Debug\net9.0\NotificationService.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Василий\Desktop\My projects\МИСИС\Архитектурирование\Лабораторные\1 лабораторная\NotificationService\obj\Debug\net9.0\NotificationService.AssemblyInfoInputs.cache
+C:\Users\Василий\Desktop\My projects\МИСИС\Архитектурирование\Лабораторные\1 лабораторная\NotificationService\obj\Debug\net9.0\NotificationService.AssemblyInfo.cs
+C:\Users\Василий\Desktop\My projects\МИСИС\Архитектурирование\Лабораторные\1 лабораторная\NotificationService\obj\Debug\net9.0\NotificationService.csproj.CoreCompileInputs.cache

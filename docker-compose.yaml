@@ -1,0 +1,69 @@
+services:
+  app:
+    image: scorpiusable/labs:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_PORT=8080
+      - DB_CONNECTION_STRING=Host=db;Database=notesdb;Username=postgres;Password=3685
+      - KEYDB_CONNECTION=keydb:6379
+      - ASPNETCORE_ENVIRONMENT=Development
+      - RABBITMQ_HOST=rabbitmq
+    depends_on:
+      - db
+      - keydb
+      - rabbitmq
+    restart: on-failure
+    networks:
+      - app-network
+
+  db:
+    image: postgres:latest
+    ports:
+      - "5433:5432"  
+    environment:
+      - POSTGRES_DB=notesdb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=3685
+    volumes:
+      - pg:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  keydb:
+    image: eqalpha/keydb:latest
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    volumes:
+      - "data:/data"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"      # AMQP
+      - "15672:15672"    # Web UI (опционально)
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    networks:
+      - app-network
+
+  notification-service:
+    image: scorpiusable/notification:latest
+    depends_on:
+      - rabbitmq
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+    restart: on-failure
+    networks:
+      - app-network
+
+volumes:
+  pg:
+  data:
+
+networks:
+  app-network:
+    driver: bridge
